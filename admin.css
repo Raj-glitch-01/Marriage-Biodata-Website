@@ -10,10 +10,16 @@
 .editor .check { display: flex; gap: .5rem; align-items: center; }
 .editor .button, .editor .save { display: block; width: 100%; margin-top: 1rem; }
 .editor .small { margin-top: .6rem; padding: .35rem .8rem; border: 1px solid var(--brown); border-radius: 999px; background: none; color: var(--brown); font: inherit; font-size: .85rem; cursor: pointer; }
-.row { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: .4rem; align-items: center; margin-top: .5rem; }
+.row { display: grid; grid-template-columns: 1.2fr 1.3fr auto; gap: .4rem; align-items: center; margin-top: .5rem; }
 .row input { margin: 0 !important; min-width: 0; }
 .row .small { margin: 0; }
 .tools { display: flex; flex-wrap: wrap; gap: .5rem; }
 #photo-preview { width: 8rem; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--brown); border-radius: 4px; }
 #status { position: fixed; inset: auto .75rem .75rem; max-width: 38rem; margin: 0 auto; padding: .75rem 1rem; border-radius: 8px; background: var(--ink); color: #fff; }
 #status:empty { display: none; }
+.editor .note { margin: .75rem 0 0; font-size: .9rem; }
+.editor pre { overflow-x: auto; padding: .75rem; background: #f6ebdc; font-size: .75rem; }
+.savebar { position: sticky; bottom: 0; padding: .5rem 0; background: #f3ece1; }
+.savebar .button { margin-top: 0; }
+#status { bottom: 5rem; }
+.row input { padding: .5rem .4rem !important; font-size: .875rem !important; }

@@ -1,5 +1,5 @@
-// Change these details with edit.html, or by hand between the quotes.
-// Keep the double quotes and commas as they are. Use "" to hide a line.
+// Starting details. Once Firebase is connected, change them on admin.html instead,
+// so your real details are not stored in this repository.
 const biodata = {
   "name": "Your Full Name",
   "photo": "",

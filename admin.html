@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- This page handles a password, so it may only talk to this site and Google's sign-in and database. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Biodata admin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="editor">
+    <h1>Biodata admin</h1>
+    <p><a href="index.html">View biodata</a></p>
+
+    <section id="setup" hidden>
+      <h2>Not connected yet</h2>
+      <p>Add your Firebase values to <b>config.js</b>. The steps are in the project's README.</p>
+    </section>
+
+    <form id="login" hidden>
+      <section>
+        <h2>Sign in</h2>
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <label class="check"><input id="remember" type="checkbox"> Keep me signed in on this phone</label>
+        <button class="button" type="submit">Sign in</button>
+      </section>
+    </form>
+
+    <div id="editor" hidden>
+      <button id="sign-out" type="button" class="small">Sign out</button>
+
+      <section>
+        <h2>Photo and name</h2>
+        <img id="photo-preview" alt="Current photo" hidden>
+        <label>Choose a photo <input id="photo-file" type="file" accept="image/*"></label>
+        <button id="photo-remove" type="button" class="small">Remove photo</button>
+        <div id="top-fields"></div>
+      </section>
+
+      <div id="page-list"></div>
+      <button id="add-page" type="button" class="save">+ Add a new page</button>
+
+      <section>
+        <h2>Contact</h2>
+        <div id="contact-fields"></div>
+      </section>
+
+      <div class="savebar">
+        <button id="publish" type="button" class="button">Save changes</button>
+      </div>
+    </div>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="details.js"></script>
+  <script src="backend.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -120,3 +120,5 @@ dd { margin: 0; }
   dl div { grid-template-columns: 42mm 1fr; padding: .2mm 0; }
   .phone { font-size: 11pt; }
 }
+.loading { margin: 3rem 1.5rem; text-align: center; }
+@media print { .loading { display: none; } }
