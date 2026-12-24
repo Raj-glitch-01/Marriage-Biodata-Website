@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Asks search engines not to list this page. It does not stop anyone who has the link. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#94500c">
+  <title>Marriage biodata</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Drawings used on every page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ganesha" viewBox="0 0 200 190">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- crown -->
+        <path d="M74 52Q100 40 126 52M80 46L83 28L92 37L100 17L108 37L117 28L120 46"/>
+        <!-- ears -->
+        <path d="M74 56C48 36 16 54 18 87C20 118 48 132 70 113"/>
+        <path d="M126 56C152 36 184 54 182 87C180 118 152 132 130 113"/>
+        <path d="M62 68C44 62 32 76 35 92C37 104 48 109 58 104" stroke-width="3"/>
+        <path d="M138 68C156 62 168 76 165 92C163 104 152 109 142 104" stroke-width="3"/>
+        <!-- face and eyes -->
+        <path d="M74 52C70 68 73 82 83 92M126 52C130 68 127 82 117 92"/>
+        <path d="M80 79Q87 73 94 79M106 79Q113 73 120 79" stroke-width="4"/>
+        <!-- tilak -->
+        <path d="M91 52C92 66 96 71 100 72C104 71 108 66 109 52" stroke-width="3.5"/>
+        <!-- tusks, one of them broken -->
+        <path d="M120 104Q136 116 148 102" />
+        <path d="M80 104L69 109"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="100" cy="9" r="4.5"/>
+        <circle cx="100" cy="60" r="3.5"/>
+        <!-- trunk -->
+        <path d="M91 84C90 112 105 127 99 145C94 159 77 160 72 151C69 145 75 140 80 143C79 131 58 133 57 152C56 173 80 186 101 177C127 165 125 138 117 119C111 106 109 97 109 84Q100 78 91 84Z"/>
+      </g>
+      <path d="M95 101Q101 105 106 101M98 115Q105 119 112 114M104 129Q110 132 117 127" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="corner" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M5 92V5H92"/>
+        <path d="M12 68C10 46 22 33 17 23C13 15 23 9 30 16C37 23 30 33 23 29C18 26 21 20 26 22"/>
+        <path d="M68 12C46 10 33 22 23 17"/>
+        <path d="M12 68C13 76 21 78 22 71M68 12C76 13 78 21 71 22"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M37 13C40 22 48 26 55 23C52 15 45 12 37 13ZM52 12C57 5 65 4 70 7C65 13 58 15 52 12ZM13 37C22 40 26 48 23 55C15 52 12 45 13 37ZM12 52C5 57 4 65 7 70C13 65 15 58 12 52ZM31 31C41 31 45 37 45 45C37 45 31 41 31 31Z"/>
+        <circle cx="94" cy="5" r="3"/>
+        <circle cx="5" cy="94" r="3"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <template id="letterhead">
+    <div class="letterhead">
+      <svg class="emblem" viewBox="0 0 200 190" role="img" aria-label="Shree Ganesha"><use href="#ganesha"/></svg>
+      <p class="shloka"></p>
+    </div>
+  </template>
+
+  <template id="corners">
+    <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+  </template>
+
+  <nav id="menu" aria-label="Pages"></nav>
+
+  <main id="sheet" class="sheet">
+    <section id="home" class="page" data-menu="Home">
+      <div class="inner">
+        <div class="portrait">
+          <img id="photo" alt="" hidden>
+          <span id="photo-empty">Your photo</span>
+        </div>
+        <h1 id="name"></h1>
+        <p id="intro"></p>
+        <p id="about"></p>
+        <a class="button connect" href="#contact">Connect now</a>
+      </div>
+    </section>
+
+    <div id="sections"></div>
+
+    <section id="contact" class="page" data-menu="Contact">
+      <div class="inner">
+        <h2>Contact details</h2>
+        <p id="person"></p>
+        <p id="phone" class="phone"></p>
+        <div class="actions">
+          <a id="call" class="button">Call</a>
+          <a id="whatsapp" class="button">WhatsApp</a>
+        </div>
+        <button id="save" class="save" type="button">Save as PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p>Turn on JavaScript to see this biodata.</p></noscript>
+
+  <script src="details.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

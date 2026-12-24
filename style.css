@@ -1,0 +1,122 @@
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap;
+  src: url(fonts/mukta-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap;
+  src: url(fonts/mukta-devanagari-400-normal.woff2) format("woff2");
+  unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap;
+  src: url(fonts/mukta-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap;
+  src: url(fonts/mukta-devanagari-600-normal.woff2) format("woff2");
+  unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: "Lora"; font-weight: 400; font-display: swap;
+  src: url(fonts/lora-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Lora"; font-weight: 700; font-display: swap;
+  src: url(fonts/lora-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+
+:root { --brown: #94500c; --paper: #fffdf9; --ink: #2a2018; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #f3ece1;
+  color: var(--ink);
+  font: 1rem/1.55 "Lora", "Mukta", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+a:focus-visible, button:focus-visible { outline: 3px solid #d98a2b; outline-offset: 3px; }
+
+#menu { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem; padding: .6rem .25rem; font-size: .85rem; }
+#menu a { padding: .3rem .45rem; border-radius: 999px; color: var(--brown); text-decoration: none; }
+#menu a[aria-current="page"] { background: var(--brown); color: #fff; }
+
+/* One sheet of paper per page */
+.page {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 .6rem .8rem;
+  border: 5px solid var(--brown);
+  background: var(--paper);
+}
+.inner { padding: 1.5rem 1.6rem 3.5rem; }
+.corner { position: absolute; width: 4.75rem; height: 4.75rem; color: var(--brown); pointer-events: none; }
+.tl { top: 6px; left: 6px; }
+.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.br { bottom: 6px; right: 6px; transform: scale(-1); }
+
+.letterhead { display: flex; flex-direction: column; align-items: center; color: var(--brown); text-align: center; }
+.emblem { width: 6rem; height: 5.7rem; object-fit: contain; }
+.shloka { margin: .25rem 0 1.25rem; font: 600 1.05rem "Mukta", sans-serif; }
+
+#home .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.portrait { width: 11rem; aspect-ratio: 4 / 5; display: grid; place-items: center; border: 2px solid var(--brown); border-radius: 4px; background: #f6ebdc; color: var(--brown); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+h1 { margin: 1rem 0 0; color: var(--brown); font-size: 1.9rem; line-height: 1.25; }
+#intro { margin: .25rem 0 0; font-weight: 700; }
+#about { margin: .75rem 0 1.25rem; }
+
+h2 { margin: 0 0 .75rem; color: var(--brown); font-size: 1.15rem; text-transform: uppercase; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 9rem 1fr; gap: .6rem; padding: .35rem 0; }
+dt { display: flex; justify-content: space-between; gap: .25rem; }
+dt::after { content: ":"; }
+dd { margin: 0; }
+
+#contact p:not(.pager, .shloka) { margin: 0; }
+.phone { font-weight: 700; font-size: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.button, .save {
+  font: 700 1rem "Lora", Georgia, serif;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  padding: .7rem 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button { background: var(--brown); color: #fff; }
+.actions .button { flex: 1 1 10rem; }
+.save { display: block; width: 100%; margin-top: 1.5rem; background: none; color: var(--brown); }
+
+.pager { display: flex; gap: .75rem; width: 100%; margin: auto 0 0; padding-top: 1.75rem; }
+.pager a { flex: 1; padding: .55rem 1rem; border: 1px solid var(--brown); border-radius: 999px; color: var(--brown); text-align: center; text-decoration: none; }
+
+@media screen {
+  .page:not(.current) { display: none; }
+  .sheet > .corner { display: none; }
+  .page.current { display: flex; flex-direction: column; min-height: calc(100vh - 3.75rem); min-height: calc(100svh - 3.75rem); }
+  .current > .inner { display: flex; flex-direction: column; flex: 1; }
+}
+
+@media (min-width: 42rem) {
+  .page { margin: 0 auto 1.5rem; }
+  .inner { padding-inline: 3.5rem; }
+}
+
+/* The PDF: everything on one bordered A4 sheet */
+@media print {
+  @page { size: A4; margin: 8mm; }
+  body { background: #fff; font-size: 10pt; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #menu, .pager, .actions, .save, .connect, .page > .corner, .page:not(#home) .letterhead { display: none !important; }
+  .sheet { position: relative; min-height: 280mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 5mm 16mm 14mm; border: 1.5mm solid var(--brown); background: var(--paper); }
+  .sheet > .corner { width: 23mm; height: 23mm; }
+  .page { max-width: none; margin: 0; border: 0; background: none; }
+  .inner { padding: 0; }
+  .emblem { width: 20mm; height: 19mm; }
+  .shloka { margin: 0 0 3mm; font-size: 11pt; }
+  #home .inner { display: grid; grid-template-columns: 1fr 32mm; grid-template-areas: "head head" "name photo" "intro photo" "about photo"; grid-template-rows: auto auto auto 1fr; column-gap: 8mm; align-items: start; text-align: left; }
+  #home .letterhead { grid-area: head; }
+  .portrait { grid-area: photo; width: 32mm; }
+  h1 { grid-area: name; margin: 0; font-size: 18pt; }
+  #intro { grid-area: intro; }
+  #about { grid-area: about; margin: 1.5mm 0 0; }
+  section { break-inside: avoid; }
+  h2 { margin: 3mm 0 1mm; font-size: 11pt; }
+  dl div { grid-template-columns: 42mm 1fr; padding: .2mm 0; }
+  .phone { font-size: 11pt; }
+}
